@@ -8,8 +8,8 @@ Archiver = {
 ---@param fileName string
 ---@param payload string
 function Archiver:SaveFile(fileName, payload)
-	local path = string.format('backups/%s.sql', fileName)
-	SaveResourceFile(GetCurrentResourceName(), path, payload, -1)
+	local fileName = string.format('%s.sql', fileName)
+	exports[GetCurrentResourceName()]:SaveBackupFile(fileName, payload)
 
 	Archiver:StoreFileMetdata(string.format('%s.sql', fileName))
 end
